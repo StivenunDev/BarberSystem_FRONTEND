@@ -1,0 +1,375 @@
+/* Reseteo */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Contenedor principal */
+.inicio-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F5F5DC 0%, #E8E8D0 100%);
+}
+
+/* ========== SIDEBAR ========== */
+
+/* Sidebar lateral fijo */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: linear-gradient(180deg, #8B0000 0%, #6B0000 100%);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo */
+.logo-section {
+  padding: 40px 30px;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.logo-section h1 {
+  color: #FFD700;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.logo-section p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+/* Menú de navegación */
+.nav-menu {
+  flex: 1;
+  padding: 30px 0;
+  overflow-y: auto;
+}
+
+.nav-item {
+  padding: 18px 30px;
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.nav-item:hover {
+  background: rgba(255, 215, 0, 0.15);
+  border-left-color: #FFD700;
+}
+
+.nav-item.active {
+  background: rgba(255, 215, 0, 0.25);
+  border-left-color: #FFD700;
+}
+
+.nav-icon {
+  font-size: 1.3rem;
+}
+
+/* Usuario y logout */
+.user-section {
+  padding: 25px 30px;
+  border-top: 2px solid rgba(255, 215, 0, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #8B0000;
+}
+
+.user-details h3 {
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 3px;
+}
+
+.user-details p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 2px solid #FFD700;
+  color: #FFD700;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #FFD700;
+  color: #8B0000;
+  transform: translateY(-2px);
+}
+
+/* ========== CONTENIDO PRINCIPAL ========== */
+
+.main-content {
+  margin-left: 280px;
+  padding: 40px;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Header del contenido */
+.content-header {
+  margin-bottom: 40px;
+}
+
+.content-header h1 {
+  color: #1A1A1A;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.content-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Mensaje de cargando */
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.5rem;
+  color: #666;
+}
+
+/* ========== TARJETAS DE ESTADÍSTICAS ========== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(139, 0, 0, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(30%, -30%);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  border-color: #8B0000;
+}
+
+.stat-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.stat-title {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.stat-value {
+  color: #1A1A1A;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+/* Tarjeta de ganancia destacada */
+.stat-card.ganancia {
+  background: linear-gradient(135deg, #8B0000 0%, #6B0000 100%);
+  border: 3px solid #FFD700;
+  box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+}
+
+.stat-card.ganancia .stat-icon {
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+.stat-card.ganancia .stat-title {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-card.ganancia .stat-value {
+  color: #FFD700;
+  font-size: 3rem;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* ========== ACCIONES RÁPIDAS ========== */
+
+.quick-actions {
+  margin-top: 50px;
+}
+
+.section-title {
+  color: #1A1A1A;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.action-btn {
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--color);
+  transition: width 0.3s ease;
+}
+
+.action-btn:hover::before {
+  width: 100%;
+  opacity: 0.1;
+}
+
+.action-btn:hover {
+  transform: translateX(10px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  border-color: var(--color);
+}
+
+.action-icon {
+  font-size: 2.5rem;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color);
+  color: white;
+  flex-shrink: 0;
+}
+
+.action-content h3 {
+  color: #1A1A1A;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.action-content p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Colores de botones */
+.btn-registrar { --color: #48bb78; }
+.btn-ver { --color: #4299e1; }
+.btn-reportes { --color: #ed8936; }
+.btn-barberos { --color: #9f7aea; }
+.btn-servicios { --color: #8B0000; }
+.btn-usuarios { --color: #2D3748; }
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 968px) {
+  .sidebar {
+    width: 70px;
+  }
+  
+  .main-content {
+    margin-left: 70px;
+  }
+  
+  .logo-section h1 {
+    font-size: 1.5rem;
+  }
+  
+  .nav-item span:not(.nav-icon) {
+    display: none;
+  }
+  
+  .user-details {
+    display: none;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
