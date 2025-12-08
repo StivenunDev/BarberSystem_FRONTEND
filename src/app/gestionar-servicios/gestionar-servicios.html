@@ -1,0 +1,220 @@
+<!-- Contenedor principal -->
+<div class="gestionar-container">
+  
+  <!-- Sidebar lateral -->
+  <div class="sidebar">
+    <!-- Logo -->
+    <div class="logo-section">
+      <h1>barbería</h1>
+      <p>Sistema de Gestión</p>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="nav-menu">
+      <div class="nav-item" (click)="navigateTo('/inicio')">
+        <span class="nav-icon">🏠</span>
+        <span>Panel Principal</span>
+      </div>
+
+      <div class="nav-item" (click)="navigateTo('/registrar-corte')">
+        <span class="nav-icon">✂️</span>
+        <span>Registrar Corte</span>
+      </div>
+
+      <div class="nav-item" (click)="navigateTo('/ver-cortes')">
+        <span class="nav-icon">📋</span>
+        <span>Ver Cortes</span>
+      </div>
+
+      <div class="nav-item" (click)="navigateTo('/reportes')">
+        <span class="nav-icon">📊</span>
+        <span>Reportes</span>
+      </div>
+
+      <div class="nav-item" (click)="navigateTo('/gestionar-barberos')">
+        <span class="nav-icon">👥</span>
+        <span>Barberos</span>
+      </div>
+
+      <div class="nav-item active" (click)="navigateTo('/gestionar-servicios')">
+        <span class="nav-icon">💈</span>
+        <span>Servicios</span>
+      </div>
+
+      <div class="nav-item" (click)="navigateTo('/gestionar-usuarios')">
+        <span class="nav-icon">⚙️</span>
+        <span>Usuarios</span>
+      </div>
+    </nav>
+
+    <!-- Usuario y logout -->
+    <div class="user-section">
+      <div class="user-info">
+        <div class="user-avatar">👤</div>
+        <div class="user-details">
+          <h3>{{ authService.getUserName() }}</h3>
+          <p>{{ authService.getUserRole() }}</p>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    
+    <!-- Header -->
+    <div class="content-header">
+      <div>
+        <h1>Gestionar Servicios</h1>
+        <p>Administra los servicios de la barbería</p>
+      </div>
+      <button class="btn-nuevo" (click)="abrirModal()">
+        + Agregar Servicio
+      </button>
+    </div>
+
+    <!-- Mensajes de éxito/error -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      ⚠️ {{ errorMessage }}
+    </div>
+
+    <!-- Mensaje de cargando -->
+    <div *ngIf="loading" class="loading">
+      <p>Cargando servicios...</p>
+    </div>
+
+    <!-- Tabla de servicios -->
+    <div *ngIf="!loading" class="table-container">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre del Servicio</th>
+            <th>Precio</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Fecha Creación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let service of servicios">
+            <td>{{ service.id }}</td>
+            <td><strong>{{ service.name }}</strong></td>
+            <td class="precio">S/ {{ service.price | number:'1.2-2' }}</td>
+            <td class="descripcion">{{ service.description || 'Sin descripción' }}</td>
+            <td>
+              <span class="badge" [class.active]="service.isActive" [class.inactive]="!service.isActive">
+                {{ service.isActive ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td>{{ service.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <button 
+                class="btn-editar"
+                (click)="abrirModalEditar(service)"
+              >
+                ✏️ Editar
+              </button>
+              <button 
+                class="btn-toggle"
+                [class.btn-desactivar]="service.isActive"
+                [class.btn-activar]="!service.isActive"
+                (click)="cambiarEstadoServicio(service)"
+              >
+                {{ service.isActive ? '🚫 Desactivar' : '✅ Activar' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Si no hay servicios -->
+      <div *ngIf="servicios.length === 0" class="empty-state">
+        <p>No hay servicios registrados</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Modal para crear/editar servicio -->
+<div class="modal-overlay" *ngIf="showModal" (click)="cerrarModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h2>{{ isEditMode ? 'Editar Servicio' : 'Crear Nuevo Servicio' }}</h2>
+      <button class="btn-close" (click)="cerrarModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      
+      <!-- Mensaje de error en el modal -->
+      <div *ngIf="errorMessage" class="error-message">
+        ⚠️ {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="guardarServicio()">
+        
+        <!-- Campo: Nombre del servicio -->
+        <div class="form-group">
+          <label for="name">Nombre del Servicio <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="name"
+            [(ngModel)]="formData.name"
+            name="name"
+            placeholder="Ej: Corte Clásico"
+            required
+          />
+        </div>
+
+        <!-- Campo: Precio -->
+        <div class="form-group">
+          <label for="price">Precio (S/) <span class="required">*</span></label>
+          <input 
+            type="number" 
+            id="price"
+            [(ngModel)]="formData.price"
+            name="price"
+            placeholder="Ej: 15.00"
+            step="0.01"
+            min="0"
+            required
+          />
+        </div>
+
+        <!-- Campo: Descripción -->
+        <div class="form-group">
+          <label for="description">Descripción (Opcional)</label>
+          <textarea 
+            id="description"
+            [(ngModel)]="formData.description"
+            name="description"
+            placeholder="Ej: Corte tradicional con tijera y máquina"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <!-- Botones -->
+        <div class="modal-actions">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-crear">
+            {{ isEditMode ? '✓ Actualizar' : '✓ Crear Servicio' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>

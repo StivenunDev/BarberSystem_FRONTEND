@@ -1,0 +1,168 @@
+<!-- Contenedor principal -->
+<div class="gestionar-container">
+  
+  <!-- Sidebar lateral -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    
+    <!-- Header -->
+    <div class="content-header">
+      <div>
+        <h1>Gestionar Usuarios</h1>
+        <p>Administra las cuentas del sistema</p>
+      </div>
+      <button class="btn-nuevo" (click)="abrirModal()">
+        + Crear Usuario
+      </button>
+    </div>
+
+    <!-- Mensajes de éxito/error -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      ⚠️ {{ errorMessage }}
+    </div>
+
+    <!-- Mensaje de cargando -->
+    <div *ngIf="loading" class="loading">
+      <p>Cargando usuarios...</p>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div *ngIf="!loading" class="table-container">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Nombre Completo</th>
+            <th>Rol</th>
+            <th>Fecha Creación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let usuario of usuarios">
+            <td>{{ usuario.id }}</td>
+            <td><strong>{{ usuario.username }}</strong></td>
+            <td>{{ usuario.fullName }}</td>
+            <td>
+              <span class="badge" [style.background-color]="getRoleColor(usuario.role)">
+                {{ usuario.role }}
+              </span>
+            </td>
+            <td>{{ usuario.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <button 
+                class="btn-eliminar"
+                (click)="eliminarUsuario(usuario.id, usuario.username)"
+              >
+                🗑️ Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Si no hay usuarios -->
+      <div *ngIf="usuarios.length === 0" class="empty-state">
+        <p>No hay usuarios registrados</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Modal para crear usuario -->
+<div class="modal-overlay" *ngIf="showModal" (click)="cerrarModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h2>Crear Nuevo Usuario</h2>
+      <button class="btn-close" (click)="cerrarModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      
+      <!-- Mensaje de error en el modal -->
+      <div *ngIf="errorMessage" class="error-message">
+        ⚠️ {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="crearUsuario()">
+        
+        <!-- Campo: Nombre de usuario -->
+        <div class="form-group">
+          <label for="username">Nombre de Usuario <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="username"
+            [(ngModel)]="newUser.username"
+            name="username"
+            placeholder="Ej: maria123"
+            required
+          />
+        </div>
+
+        <!-- Campo: Contraseña -->
+        <div class="form-group">
+          <label for="password">Contraseña <span class="required">*</span></label>
+          <input 
+            type="password" 
+            id="password"
+            [(ngModel)]="newUser.password"
+            name="password"
+            placeholder="Mínimo 6 caracteres"
+            required
+          />
+        </div>
+
+        <!-- Campo: Nombre completo -->
+        <div class="form-group">
+          <label for="fullName">Nombre Completo <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="fullName"
+            [(ngModel)]="newUser.fullName"
+            name="fullName"
+            placeholder="Ej: María García"
+            required
+          />
+        </div>
+
+        <!-- Campo: Rol -->
+        <div class="form-group">
+          <label for="role">Rol <span class="required">*</span></label>
+          <select 
+            id="role"
+            [(ngModel)]="newUser.role"
+            name="role"
+            required
+          >
+            <option *ngFor="let rol of roles" [value]="rol.value">
+              {{ rol.label }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Botones -->
+        <div class="modal-actions">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-crear">
+            ✓ Crear Usuario
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>

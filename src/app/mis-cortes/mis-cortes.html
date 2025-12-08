@@ -1,0 +1,117 @@
+<!-- Contenedor principal -->
+<div class="mis-cortes-container">
+  
+  <!-- Sidebar lateral -->
+  <div class="sidebar">
+    <!-- Logo -->
+    <div class="logo-section">
+      <h1>barbería</h1>
+      <p>Sistema de Gestión</p>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="nav-menu">
+      <div class="nav-item active" (click)="navigateTo('/mis-cortes')">
+        <span class="nav-icon">✂️</span>
+        <span>Mis Cortes</span>
+      </div>
+    </nav>
+
+    <!-- Usuario y logout -->
+    <div class="user-section">
+      <div class="user-info">
+        <div class="user-avatar">👤</div>
+        <div class="user-details">
+          <h3>{{ authService.getUserName() }}</h3>
+          <p>{{ authService.getUserRole() }}</p>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    
+    <!-- Header -->
+    <div class="content-header">
+      <div>
+        <h1>Mis Cortes</h1>
+        <p>Revisa tu desempeño y ganancias</p>
+      </div>
+    </div>
+
+    <!-- Mensajes de error -->
+    <div *ngIf="errorMessage" class="error-message">
+      ⚠️ {{ errorMessage }}
+    </div>
+
+    <!-- Mensaje de cargando -->
+    <div *ngIf="loading" class="loading">
+      <p>Cargando tus cortes...</p>
+    </div>
+
+    <!-- Estadísticas -->
+    <div *ngIf="!loading" class="stats-section">
+      <div class="stat-card">
+        <div class="stat-icon">✂️</div>
+        <div class="stat-content">
+          <h3>Total Cortes</h3>
+          <p class="stat-value">{{ totalCortes }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-content">
+          <h3>Total Generado</h3>
+          <p class="stat-value">S/ {{ totalGenerado | number:'1.2-2' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card highlight">
+        <div class="stat-icon">💵</div>
+        <div class="stat-content">
+          <h3>Mi Ganancia (50%)</h3>
+          <p class="stat-value">S/ {{ miGanancia | number:'1.2-2' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de cortes -->
+    <div *ngIf="!loading" class="table-container">
+      <h2>📋 Detalle de Mis Cortes</h2>
+      
+      <table class="cortes-table" *ngIf="misCortes.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Servicio</th>
+            <th>Precio</th>
+            <th>Método Pago</th>
+            <th>Fecha y Hora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let corte of misCortes">
+            <td>{{ corte.id }}</td>
+            <td><strong>{{ corte.service.name }}</strong></td>
+            <td class="precio">S/ {{ corte.price | number:'1.2-2' }}</td>
+            <td>
+              <span class="badge-payment">{{ corte.paymentMethod }}</span>
+            </td>
+            <td>{{ corte.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Si no hay cortes -->
+      <div *ngIf="misCortes.length === 0" class="empty-state">
+        <p>😊 Aún no tienes cortes registrados hoy</p>
+        <p class="subtitle">Cuando realices cortes, aparecerán aquí</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,107 @@
+<!-- Contenedor principal del inicio -->
+<div class="inicio-container">
+  
+  <!-- Sidebar lateral fijo -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <!-- Header -->
+    <div class="content-header">
+      <h1>Panel Inicial</h1>
+      <p>Resumen de actividad de hoy</p>
+    </div>
+
+    <!-- Mostrar "Cargando..." mientras obtiene los datos -->
+    <div *ngIf="loading" class="loading">
+      <p>Cargando datos del día...</p>
+    </div>
+
+    <!-- Mostrar el contenido cuando ya cargó -->
+    <div *ngIf="!loading">
+      
+      <!-- Tarjetas de estadísticas -->
+      <div class="stats-grid">
+        <!-- Tarjeta 1: Cortes -->
+        <div class="stat-card">
+          <div class="stat-icon">✂️</div>
+          <div class="stat-title">Cortes Realizados</div>
+          <div class="stat-value">{{ totalCortes }}</div>
+        </div>
+
+        <!-- Tarjeta 2: Ventas -->
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-title">Ventas del Día</div>
+          <div class="stat-value">S/ {{ totalVentas }}</div>
+        </div>
+
+        <!-- Tarjeta 3: Tu Ganancia (destacada) -->
+        <div class="stat-card ganancia">
+          <div class="stat-icon">💵</div>
+          <div class="stat-title">Tu Ganancia (50%)</div>
+          <div class="stat-value">S/ {{ tuGanancia }}</div>
+        </div>
+      </div>
+
+      <!-- Acciones rápidas -->
+      <div class="quick-actions">
+        <h2 class="section-title">Acciones Rápidas</h2>
+        <div class="actions-grid">
+          
+          <button class="action-btn btn-registrar" (click)="navigateTo('/registrar-corte')">
+            <div class="action-icon">✂️</div>
+            <div class="action-content">
+              <h3>Registrar Corte</h3>
+              <p>Registra un nuevo servicio realizado</p>
+            </div>
+          </button>
+
+          <button class="action-btn btn-ver" (click)="navigateTo('/ver-cortes')">
+            <div class="action-icon">📋</div>
+            <div class="action-content">
+              <h3>Ver Cortes del Día</h3>
+              <p>Consulta todos los cortes de hoy</p>
+            </div>
+          </button>
+
+          <button class="action-btn btn-reportes" (click)="navigateTo('/reportes')">
+            <div class="action-icon">📊</div>
+            <div class="action-content">
+              <h3>Reportes</h3>
+              <p>Visualiza estadísticas y ganancias</p>
+            </div>
+          </button>
+
+          <button class="action-btn btn-barberos" (click)="navigateTo('/gestionar-barberos')">
+            <div class="action-icon">👥</div>
+            <div class="action-content">
+              <h3>Gestionar Barberos</h3>
+              <p>Administra tu equipo de trabajo</p>
+            </div>
+          </button>
+
+          <button class="action-btn btn-servicios" (click)="navigateTo('/gestionar-servicios')">
+            <div class="action-icon">💈</div>
+            <div class="action-content">
+              <h3>Gestionar Servicios</h3>
+              <p>Configura servicios y precios</p>
+            </div>
+          </button>
+
+          <button class="action-btn btn-usuarios" (click)="navigateTo('/gestionar-usuarios')">
+            <div class="action-icon">⚙️</div>
+            <div class="action-content">
+              <h3>Gestionar Usuarios</h3>
+              <p>Crea y administra cuentas</p>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

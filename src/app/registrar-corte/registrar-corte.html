@@ -1,0 +1,146 @@
+<!-- Contenedor principal -->
+<div class="registrar-container">
+  
+  <!-- Sidebar lateral -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    
+    <!-- Header -->
+    <div class="content-header">
+      <h1>Registrar Corte</h1>
+      <p>Registra un nuevo servicio realizado</p>
+    </div>
+
+    <!-- Mensaje de cargando -->
+    <div *ngIf="loading" class="loading">
+      <p>Cargando datos...</p>
+    </div>
+
+    <!-- Formulario -->
+    <div *ngIf="!loading" class="form-container">
+      
+      <!-- Mensajes de éxito/error -->
+      <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        ⚠️ {{ errorMessage }}
+      </div>
+
+      <!-- Card del formulario -->
+      <div class="form-card">
+        
+        <form (ngSubmit)="guardarCorte()">
+          
+          <!-- Fila 1: Barbero y Servicio -->
+          <div class="form-row">
+            
+            <!-- Campo: Barbero -->
+            <div class="form-group">
+              <label for="barbero">Barbero <span class="required">*</span></label>
+              <div class="select-wrapper">
+                <select 
+                  id="barbero" 
+                  [(ngModel)]="barberId"
+                  name="barbero"
+                  required
+                >
+                  <option value="0" disabled>Selecciona un barbero</option>
+                  <option *ngFor="let barbero of barberos" [value]="barbero.id">
+                    {{ barbero.fullName }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Campo: Servicio -->
+            <div class="form-group">
+              <label for="servicio">Servicio <span class="required">*</span></label>
+              <div class="select-wrapper">
+                <select 
+                  id="servicio" 
+                  [(ngModel)]="serviceId"
+                  name="servicio"
+                  (change)="onServiceChange()"
+                  required
+                >
+                  <option value="0" disabled>Selecciona un servicio</option>
+                  <option *ngFor="let servicio of servicios" [value]="servicio.id">
+                    {{ servicio.name }} - S/ {{ servicio.price }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Fila 2: Precio y Método de Pago -->
+          <div class="form-row">
+            
+            <!-- Campo: Precio -->
+            <div class="form-group">
+              <label for="precio">Precio (S/) <span class="required">*</span></label>
+              <input 
+                type="number" 
+                id="precio"
+                [(ngModel)]="price"
+                name="precio"
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+                required
+              />
+              <small class="help-text">Se llena automático, pero puedes editarlo</small>
+            </div>
+
+            <!-- Campo: Método de Pago -->
+            <div class="form-group">
+              <label for="metodoPago">Método de Pago <span class="required">*</span></label>
+              <div class="payment-methods">
+                <button 
+                  type="button"
+                  *ngFor="let metodo of metodosPago"
+                  class="payment-btn"
+                  [class.active]="paymentMethod === metodo.value"
+                  (click)="paymentMethod = metodo.value"
+                >
+                  {{ metodo.label }}
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="form-actions">
+            <button 
+              type="button" 
+              class="btn-cancelar"
+              (click)="cancelar()"
+              [disabled]="saving"
+            >
+              Cancelar
+            </button>
+            
+            <button 
+              type="submit" 
+              class="btn-guardar"
+              [disabled]="saving"
+            >
+              <span *ngIf="!saving">✓ Guardar Corte</span>
+              <span *ngIf="saving">Guardando...</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

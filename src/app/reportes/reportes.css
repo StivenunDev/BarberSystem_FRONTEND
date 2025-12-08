@@ -1,0 +1,113 @@
+.contenido {
+    margin-left: 260px;
+    padding: 30px;
+    background: #f3e8d8;
+    min-height: 100vh;
+}
+
+.titulo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #5b1a1a;
+    margin-bottom: 25px;
+}
+
+.botones-tipo {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.botones-tipo button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #b72d2d;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 15px;
+}
+
+.botones-tipo button:hover {
+    background: #8e1f1f;
+}
+
+.botones-tipo button.activo {
+    background: #d4a447;
+    color: black;
+    font-weight: bold;
+}
+
+.loading, .error-msg {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.error-msg {
+    border-left: 5px solid #b72d2d;
+    color: #7a1d1d;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.tarjeta h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #5b1a1a;
+}
+
+.stats div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.label {
+    font-weight: bold;
+    color: #333;
+}
+
+.valor {
+    color: #b72d2d;
+    font-weight: bold;
+}
+
+.tabla-barberos {
+    grid-column: span 2;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background: #b72d2d;
+    color: white;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+    background: #f5e1c2;
+}

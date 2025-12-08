@@ -1,0 +1,108 @@
+<app-sidebar></app-sidebar>
+
+<div class="contenido">
+    
+    <h1 class="titulo">{{ getNombreTipoReporte() }}</h1>
+
+    <!-- Botones de selección -->
+    <div class="botones-tipo">
+        <button 
+            (click)="cambiarTipoReporte('daily')" 
+            [class.activo]="tipoReporte === 'daily'">
+            Diario
+        </button>
+
+        <button 
+            (click)="cambiarTipoReporte('weekly')" 
+            [class.activo]="tipoReporte === 'weekly'">
+            Semanal
+        </button>
+
+        <button 
+            (click)="cambiarTipoReporte('monthly')" 
+            [class.activo]="tipoReporte === 'monthly'">
+            Mensual
+        </button>
+    </div>
+
+    <!-- Indicador de carga -->
+    <div *ngIf="loading" class="loading">
+        Cargando reporte...
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="error-msg">
+        {{ errorMessage }}
+    </div>
+
+    <!-- Contenido del reporte -->
+    <div *ngIf="reporte && !loading" class="tarjetas">
+
+        <!-- Resumen general -->
+        <div class="tarjeta">
+            <h2>Resumen General</h2>
+
+            <p><strong>Desde:</strong> {{ reporte.period.from }}</p>
+            <p><strong>Hasta:</strong> {{ reporte.period.to }}</p>
+
+            <div class="stats">
+                <div>
+                    <span class="label">Total de Cortes</span>
+                    <span class="valor">{{ reporte.summary.totalCuts }}</span>
+                </div>
+
+                <div>
+                    <span class="label">Total Vendido</span>
+                    <span class="valor">{{ reporte.summary.totalSales }}</span>
+                </div>
+
+                <div>
+                    <span class="label">Ganancia del Dueño</span>
+                    <span class="valor">{{ reporte.summary.ownerTotalShare }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Métodos de pago -->
+        <div class="tarjeta">
+            <h2>Métodos de Pago</h2>
+
+            <div class="stats">
+                <div><span class="label">Efectivo</span> <span class="valor">{{ reporte.paymentMethods.efectivo }}</span></div>
+                <div><span class="label">Yape</span> <span class="valor">{{ reporte.paymentMethods.yape }}</span></div>
+                <div><span class="label">Plin</span> <span class="valor">{{ reporte.paymentMethods.plin }}</span></div>
+                <div><span class="label">Tarjeta</span> <span class="valor">{{ reporte.paymentMethods.tarjeta }}</span></div>
+                <div><span class="label">Transferencia</span> <span class="valor">{{ reporte.paymentMethods.transferencia }}</span></div>
+            </div>
+        </div>
+
+        <!-- Ganancia por Barbero -->
+        <div class="tarjeta tabla-barberos">
+            <h2>Ganancias por Barbero</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Barbero</th>
+                        <th>Cortes</th>
+                        <th>Total Generado</th>
+                        <th>Ganancia Barbero</th>
+                        <th>Ganancia Dueño</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let b of reporte.barberEarnings">
+                        <td>{{ b.barber }}</td>
+                        <td>{{ b.totalCuts }}</td>
+                        <td>{{ b.totalEarned }}</td>
+                        <td>{{ b.barberShare }}</td>
+                        <td>{{ b.ownerShare }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
